@@ -70,3 +70,13 @@ stateDiagram-v2
 ```
 
 ## リソースごとの機能の詳細
+ゴンチャ（gontya）の機能とリソース名
+
+| | 表示・フォーム | 実際の処理 |
+|-----|-----|-----|
+| |method　リソース名|method　リソース名|
+|一覧|get　　　/gontya| |
+|新規登録|get　　　/gontya/create|get　/gontya|
+|詳細表示|get　　　/gontya/:number| |
+|削除|get　　　/gontya/delete|get　/gontya/delete/:number|
+|編集・更新|get　　　/gontya/edit/:number|post　/gontya/update/:number|
