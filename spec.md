@@ -80,3 +80,27 @@ stateDiagram-v2
 |詳細表示|get　　　/gontya/:number| |
 |削除|get　　　/gontya/delete|get　/gontya/delete/:number|
 |編集・更新|get　　　/gontya/edit/:number|post　/gontya/update/:number|
+
+
+リンゴ（apple）の機能とリソース名
+
+| | 表示・フォーム | 実際の処理 |
+|-----|-----|-----|
+| |method　リソース名|method　リソース名|
+|一覧|get　　　/apple| |
+|新規登録|get　　　/apple/create|get　/apple|
+|詳細表示|get　　　/apple/:number| |
+|削除|get　　　/apple/delete|get　/apple/delete/:number|
+|編集・更新|get　　　/apple/edit/:number|post　/apple/update/:number|
+
+
+IVE（ive）の機能とリソース名
+
+| | 表示・フォーム | 実際の処理 |
+|-----|-----|-----|
+| |method　リソース名|method　リソース名|
+|一覧|get　　　/ive| |
+|新規登録|get　　　/ive/create|get　/ive|
+|詳細表示|get　　　/ive/:number| |
+|削除|get　　　/ive/delete|get　/ive/delete/:number|
+|編集・更新|get　　　/ive/edit/:number|post　/ive/update/:number|
