@@ -34,6 +34,8 @@
 |time|数値|練習生期間|
 
 ## ページ遷移どうやってページ遷移するか？（ページ内のリンク，駅名をクリックなど） HTTPメソッドとリソース名 追加・削除・編集後に表示する内容
+
+### ゴンチャのメニュー（gontya）
 ```mermaid
 stateDiagram-v2
     [*] --> ゴンチャ一覧表示
@@ -47,6 +49,7 @@ stateDiagram-v2
     削除画面 -->ゴンチャ一覧表示
 ```
 
+### リンゴの品種(apple)
 ```mermaid
 stateDiagram-v2
     [*] --> リンゴ一覧表示
@@ -60,6 +63,7 @@ stateDiagram-v2
     削除画面 -->リンゴ一覧表示
 ```
 
+### IVEのプロフィール(IVE)
 ```mermaid
 stateDiagram-v2
     [*] --> IVE一覧表示
@@ -74,8 +78,8 @@ stateDiagram-v2
 ```
 
 ## リソースごとの機能の詳細
-ゴンチャ（gontya）の機能とリソース名
 
+### ゴンチャのメニュー（gontya）
 | | 表示・フォーム | 実際の処理 |
 |-----|-----|-----|
 | |method　リソース名|method　リソース名|
@@ -85,9 +89,7 @@ stateDiagram-v2
 |削除|get　　　/gontya/delete|get　/gontya/delete/:number|
 |編集・更新|get　　　/gontya/edit/:number|post　/gontya/update/:number|
 
-
-リンゴ（apple）の機能とリソース名
-
+### リンゴの品種(apple)
 | | 表示・フォーム | 実際の処理 |
 |-----|-----|-----|
 | |method　リソース名|method　リソース名|
@@ -97,9 +99,7 @@ stateDiagram-v2
 |削除|get　　　/apple/delete|get　/apple/delete/:number|
 |編集・更新|get　　　/apple/edit/:number|post　/apple/update/:number|
 
-
-IVE（ive）の機能とリソース名
-
+### IVEのプロフィール(IVE)
 | | 表示・フォーム | 実際の処理 |
 |-----|-----|-----|
 | |method　リソース名|method　リソース名|
