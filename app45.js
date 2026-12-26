@@ -72,6 +72,61 @@ let apple = [
   { id:6, name:"シナノゴールド", season:"10月下旬～5月下旬", taste:"酸味がやや強い", color:"黄色", year:1999},
 ];
 
+
+app.get("/apple", (req, res) => {
+  res.render('apple', {data: apple} );
+});
+
+app.get("/apple/create", (req, res) => {
+  res.redirect('/public/apple_new.html');
+});
+
+app.get("/apple/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = apple[number - 1];
+
+  res.render("apple_detail", {data: detail});
+});
+
+app.get("/apple/delete/:number", (req, res) => {
+  const number = req.params.number;
+  apple.splice(number - 1, 1);
+  res.redirect('/apple');
+});
+
+app.post("/apple", (req, res) => {
+  const id = apple.length + 1;
+  const name = req.body.name;
+  const season = req.body.season;
+  const taste = req.body.taste;
+  const color = req.body.color;
+  const year = Number(req.body.year);
+  apple.push( {  id: id, name: name, season: season, taste: taste, color: color, year: year} );
+  console.log( apple );
+  res.render('apple', {data: apple} );
+});
+
+app.get("/apple/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = apple[ number -1 ];
+  res.render('apple_edit', {id: number, data: detail} );
+});
+
+app.post("/apple/update/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = apple[number - 1];
+
+  detail.name = req.body.name;
+  detail.season = req.body.season;
+  detail.taste = req.body.taste;
+  detail.color = req.body.color;
+  detail.year = Number(req.body.year);
+
+  console.log(apple);
+  res.redirect(`/apple/${number}`);
+});
+
+
 let ive = [
   { id:1, name:"ユジン", birthday:"2003年9月1日", position:"リーダー・ボーカル", instagram:"_yujin_an", height:173, time:1.5},
   { id:2, name:"ガウル", birthday:"2002年9月24日", position:"ラッパー", instagram:"fallingin__fall", height:164, time:4},
