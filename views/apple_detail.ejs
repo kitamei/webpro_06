@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>品種名</td><td><%= data.name %></td></tr>
+    <tr><td>旬</td><td><%= data.season %></td></tr>
+    <tr><td>味の特徴</td><td><%= data.taste %></td></tr>
+    <tr><td>色</td><td><%= data.color %></td></tr>
+    <tr><td>誕生年</td><td><%= data.year %>年</td></tr>
+  </table>
+  <a href="/apple/edit/<%= data.id %>">編集</a>
+  <a href="/apple/delete/<%= data.id %>">削除</a>
+  <a href="/apple">リンゴ一覧に戻る</a>
+</body>
+</html>
