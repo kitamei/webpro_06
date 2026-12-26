@@ -1,5 +1,12 @@
 "use strict";
 
+const express = require("express");
+const app = express();
+
+app.set('view engine', 'ejs');
+app.use(express.urlencoded({ extended: true }));
+app.use("/public", express.static(__dirname + "/public"));
+
 let gontya = [
   { id:1, name:"黒糖烏龍ミルクティー", price:590, kcal_hot:196, kcal_iced:257, caffeine:68},
   { id:2, name:"阿里山ウーロンミルクティー", price:550, kcal_hot:102, kcal_iced:211, caffeine:63},
