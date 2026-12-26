@@ -1,0 +1,22 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>ドリンク名</td><td><%= data.name %></td></tr>
+    <tr><td>価格</td><td><%= data.price %>円</td></tr>
+    <tr><td>カロリー（HOT）</td><td><%= data.kcal_hot %> kcal</td></tr>
+    <tr><td>カロリー（ICED）</td><td><%= data.kcal_iced %> kcal</td></tr>
+    <tr><td>カフェイン量</td><td><%= data.caffeine %> mg</td></tr>
+  </table>
+  <a href="/gontya/edit/<%= data.id %>">編集</a>
+  <a href="/gontya/delete/<%= data.id %>">削除</a>
+  <a href="/gontya">ドリンク一覧に戻る</a>
+</body>
+</html>
