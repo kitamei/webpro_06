@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/apple/update/<%= data.id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><input type="text" name="id" value="<%= data.id %>" readonly></td></tr>
+      <tr><td>品種名</td><td><input type="text" name="name" value="<%= data.name %>"></td></tr>
+      <tr><td>旬</td><td><input type="text" name="season" value="<%= data.season %>"></td></tr>
+      <tr><td>味の特徴</td><td><input type="text" name="taste" value="<%= data.taste %>"></td></tr>
+      <tr><td>色</td><td><input type="text" name="color" value="<%= data.color %>"></td></tr>
+      <tr><td>誕生年</td><td><input type="number" name="year" value="<%= data.year %>"></td></tr>
+    </table>
+    <input type="submit" value="更新">
+  </form>
+  <a href="/apple">リンゴ一覧に戻る</a>
+</body>
+</html>
