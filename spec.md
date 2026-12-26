@@ -14,13 +14,13 @@ stateDiagram-v2
     詳細表示 --> 削除画面 : 削除ボタン
     削除画面 --> 一覧表示
 
-    state "GET /gontya" as 一覧表示
-    state "GET /gontya/:number" as 詳細表示
-    state "GET /gontya/edit/:number" as 編集画面
-    state "POST /gontya/update/:number" as 更新処理
-    state "GET /gontya/create" as 追加画面
-    state "POST /gontya" as 登録処理
-    state "GET /gontya/delete/:number" as 削除画面
+    state "/gontya" as 一覧表示
+    state "/gontya/:number" as 詳細表示
+    state "/gontya/edit/:number" as 編集画面
+    state "/gontya/update/:number" as 更新処理
+    state "/gontya/create" as 追加画面
+    state "/gontya" as 登録処理
+    state "/gontya/delete/:number" as 削除画面
 ```
 ### データ構造
 | 項目名 | 型 | 内容 |
@@ -57,13 +57,13 @@ stateDiagram-v2
     詳細表示 --> 削除画面 : 削除ボタン
     削除画面 --> 一覧表示
 
-    state "GET /apple" as 一覧表示
-    state "GET /apple/:number" as 詳細表示
-    state "GET /apple/edit/:number" as 編集画面
-    state "POST /apple/update/:number" as 更新処理
-    state "GET /apple/create" as 追加画面
-    state "POST /apple" as 登録処理
-    state "GET /apple/delete/:number" as 削除画面
+    state "/apple" as 一覧表示
+    state "/apple/:number" as 詳細表示
+    state "/apple/edit/:number" as 編集画面
+    state "/apple/update/:number" as 更新処理
+    state "/apple/create" as 追加画面
+    state "/apple" as 登録処理
+    state "/apple/delete/:number" as 削除画面
 ```
 ### データ構造
 | 項目名 | 型 | 内容 |
@@ -101,13 +101,13 @@ stateDiagram-v2
     詳細表示 --> 削除画面 : 削除ボタン
     削除画面 --> 一覧表示
 
-    state "GET /ive" as 一覧表示
-    state "GET /ive/:number" as 詳細表示
-    state "GET /ive/edit/:number" as 編集画面
-    state "POST /ive/update/:number" as 更新処理
-    state "GET /ive/create" as 追加画面
-    state "POST /ive" as 登録処理
-    state "GET /ive/delete/:number" as 削除画面
+    state "/ive" as 一覧表示
+    state "/ive/:number" as 詳細表示
+    state "/ive/edit/:number" as 編集画面
+    state "/ive/update/:number" as 更新処理
+    state "/ive/create" as 追加画面
+    state "/ive" as 登録処理
+    state "/ive/delete/:number" as 削除画面
 ```
 
 ### データ構造
