@@ -45,10 +45,10 @@ stateDiagram-v2
 |-----|-----|-----|
 | |method　リソース名|method　リソース名|
 |一覧|get　　　/gontya| |
-|新規登録|get　　　/gontya/creat|post　/gontya|
+|新規登録|get　　　/gontya/creat|post　　　/gontya|
 |/gontya/:number|get　　　/gontya/:number| |
-|削除|get　　　/gontya/delete|get　/gontya/delete/:number|
-|編集・更新|get　　　/gontya/edit/:number|post　/gontya/update/:number|
+|削除|get　　　/gontya/delete|get　　　/gontya/delete/:number|
+|編集・更新|get　　　/gontya/edit/:number|post　　　/gontya/update/:number|
 
 ## リンゴの品種(apple)
 ### ページ遷移図
@@ -88,10 +88,10 @@ stateDiagram-v2
 |-----|-----|-----|
 | |method　リソース名|method　リソース名|
 |一覧|get　　　/apple| |
-|新規登録|get　　　/apple/create|post　/apple|
+|新規登録|get　　　/apple/create|post　　　/apple|
 |/gontya/:number|get　　　/apple/:number| |
-|削除|get　　　/apple/delete|get　/apple/delete/:number|
-|編集・更新|get　　　/apple/edit/:number|post　/apple/update/:number|
+|削除|get　　　/apple/delete|get　　　/apple/delete/:number|
+|編集・更新|get　　　/apple/edit/:number|post　　　/apple/update/:number|
 
 
 ## IVEのプロフィール(IVE)
@@ -134,7 +134,7 @@ stateDiagram-v2
 |-----|-----|-----|
 | |method　リソース名|method　リソース名|
 |一覧|get　　　/ive| |
-|新規登録|get　　　/ive/create|post　/ive|
+|新規登録|get　　　/ive/create|post　　　/ive|
 |/ive/:number|get　　　/ive/:number| |
-|削除|get　　　/ive/delete|get　/ive/delete/:number|
-|編集・更新|get　　　/ive/edit/:number|post　/ive/update/:number|
+|削除|get　　　/ive/delete|get　　　/ive/delete/:number|
+|編集・更新|get　　　/ive/edit/:number|post　　　/ive/update/:number|
