@@ -135,3 +135,62 @@ let ive = [
   { id:5, name:"リズ", birthday:"2004年11月21日", position:"ボーカル", instagram:"liz.yeyo", height:170, time:2},
   { id:6, name:"イソ", birthday:"2007年2月21日", position:"ボーカル", instagram:"eeseooes", height:166, time:2.5},
 ];
+
+
+app.get("/ive", (req, res) => {
+  res.render('ive', {data: ive} );
+});
+
+app.get("/ive/create", (req, res) => {
+  res.redirect('/public/ive_new.html');
+});
+
+app.get("/ive/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = ive[number - 1];
+
+  res.render("ive_detail", {data: detail});
+});
+
+app.get("/ive/delete/:number", (req, res) => {
+  const number = req.params.number;
+  ive.splice(number - 1, 1);
+  res.redirect('/ive');
+});
+
+app.post("/ive", (req, res) => {
+  const id = ive.length + 1;
+  const name = req.body.name;
+  const birthday = req.body.birthday;
+  const position = req.body.position;
+  const instagram = req.body.instagram;
+  const height = Number(req.body.height);
+  const time = Number(req.body.time);
+  ive.push( { id: id, name: name, birthday: birthday, position: position, instagram: instagram, height: height, time: time} );
+  console.log( ive );
+  res.render('ive', {data: ive} );
+});
+
+app.get("/ive/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = ive[ number -1 ];
+  res.render('ive_edit', {id: number, data: detail} );
+});
+
+app.post("/ive/update/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = ive[number - 1];
+
+  detail.name = req.body.name;
+  detail.birthday = req.body.birthday;
+  detail.position = req.body.position;
+  detail.instagram = req.body.instagram;
+  detail.height = Number(req.body.height);
+  detail.time = Number(req.body.time);
+
+  console.log(ive);
+  res.redirect(`/ive/${number}`);
+});
+
+app.listen(8080, () => console.log("Example app listening on port 8080!"));
+
