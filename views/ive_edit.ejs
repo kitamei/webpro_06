@@ -1,0 +1,24 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/ive/update/<%= data.id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><input type="text" name="id" value="<%= data.id %>"></td></tr>
+      <tr><td>名前</td><td><input type="text" name="name" value="<%= data.name %>"></td></tr>
+      <tr><td>誕生日</td><td><input type="text" name="birthday" value="<%= data.birthday %>"></td></tr>
+      <tr><td>ポジション</td><td><input type="text" name="position" value="<%= data.position %>"></td></tr>
+      <tr><td>Instagram</td><td><input type="text" name="instagram" value="<%= data.instagram %>"></td></tr>
+      <tr><td>身長</td><td><input type="number" name="height" value="<%= data.height %>"></td></tr>
+      <tr><td>練習生期間</td><td><input type="number" step="0.1" name="time" value="<%= data.time %>"></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/ive/">IVEメンバー一覧に戻る</a>
+</body>
+</html>
