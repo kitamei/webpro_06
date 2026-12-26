@@ -9,6 +9,60 @@ let gontya = [
   { id:6, name:"タロミルク", price:550, kcal_hot:500, kcal_iced:276, caffeine:0},
 ];
 
+app.get("/gontya", (req, res) => {
+  res.render('gontya', {data: gontya} );
+});
+
+app.get("/gontya/create", (req, res) => {
+  res.redirect('/public/gontya_new.html');
+});
+
+app.get("/gontya/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = gontya[number - 1];
+
+  res.render("gontya_detail", {data: detail});
+});
+
+app.get("/gontya/delete/:number", (req, res) => {
+  const number = req.params.number;
+  gontya.splice(number - 1, 1);
+  res.redirect('/gontya');
+});
+
+app.post("/gontya", (req, res) => {
+  const id = gontya.length + 1;
+  const name = req.body.name;
+  const price = Number(req.body.price);
+  const kcal_hot = Number(req.body.kcal_hot);
+  const kcal_iced = Number(req.body.kcal_iced);
+  const caffeine = Number(req.body.caffeine);
+  gontya.push( { id: id, name: name, price: price, kcal_hot: kcal_hot, kcal_iced: kcal_iced, caffeine: caffeine} );
+  console.log( gontya );
+  res.render('gontya', {data: gontya} );
+});
+
+app.get("/gontya/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = gontya[ number -1 ];
+  res.render('gontya_edit', {id: number, data: detail} );
+});
+
+app.post("/gontya/update/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = gontya[number - 1];
+
+  detail.name = req.body.name;
+  detail.price = Number(req.body.price);
+  detail.kcal_hot = Number(req.body.kcal_hot);
+  detail.kcal_iced = Number(req.body.kcal_iced);
+  detail.caffeine = Number(req.body.caffeine);
+
+  console.log(gontya);
+  res.redirect(`/gontya/${number}`);
+});
+
+
 let apple = [
   { id:1, name:"つがる", season:"９月上旬～９月下旬", taste:"甘味で糖度は12～13.5%に達する", color:"紅色で縞状", year:1975},
   { id:2, name:"トキ", season:"9月下旬～11月下旬", taste:"甘酸適和", color:"黄色", year:2004},
