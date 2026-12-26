@@ -3,15 +3,24 @@
 ### ページ遷移図
 ```mermaid
 stateDiagram-v2
-    [*] --> ゴンチャ一覧表示
-    ゴンチャ一覧表示 --> 詳細表示: ドリンク名からリンク
-    詳細表示 --> 編集画面: 編集ボタン
-    編集画面 --> 登録
-    登録 --> ゴンチャ一覧表示
-    ゴンチャ一覧表示 --> 追加画面: 追加ボタン
-    追加画面 --> 登録
-    詳細表示 --> 削除画面: 削除ボタン
-    削除画面 -->ゴンチャ一覧表示
+    [*] --> 一覧表示
+    一覧表示 --> 詳細表示 : ドリンク名からリンク
+    詳細表示 --> 編集画面 : 編集ボタン
+    編集画面 --> 更新処理
+    更新処理 --> 一覧表示
+    一覧表示 --> 追加画面 : 追加ボタン
+    追加画面 --> 登録処理
+    登録処理 --> 一覧表示
+    詳細表示 --> 削除画面 : 削除ボタン
+    削除画面 --> 一覧表示
+
+    state "GET /gontya" as 一覧表示
+    state "GET /gontya/:number" as 詳細表示
+    state "GET /gontya/edit/:number" as 編集画面
+    state "POST /gontya/update/:number" as 更新処理
+    state "GET /gontya/create" as 追加画面
+    state "POST /gontya" as 登録処理
+    state "GET /gontya/delete/:number" as 削除画面
 ```
 ### データ構造
 | 項目名 | 型 | 内容 |
@@ -28,8 +37,8 @@ stateDiagram-v2
 |-----|-----|-----|
 | |method　リソース名|method　リソース名|
 |一覧|get　　　/gontya| |
-|新規登録|get　　　/gontya/create|post　/gontya|
-|詳細表示|get　　　/gontya/:number| |
+|新規登録|get　　　/gontya/update/:number|get　　　/gontya/create|post　/gontya|
+|/gontya/:number|get　　　/gontya/:number| |
 |削除|get　　　/gontya/delete|get　/gontya/delete/:number|
 |編集・更新|get　　　/gontya/edit/:number|post　/gontya/update/:number|
 
@@ -37,15 +46,24 @@ stateDiagram-v2
 ### ページ遷移図
 ```mermaid
 stateDiagram-v2
-    [*] --> リンゴ一覧表示
-    リンゴ一覧表示 --> 詳細表示: 品種名からリンク
-    詳細表示 --> 編集画面: 編集ボタン
-    編集画面 --> 登録
-    登録 --> リンゴ一覧表示
-    リンゴ一覧表示 --> 追加画面: 追加ボタン
-    追加画面 --> 登録
-    詳細表示 --> 削除画面: 削除ボタン
-    削除画面 -->リンゴ一覧表示
+    [*] --> 一覧表示
+    一覧表示 --> 詳細表示 : リンゴ名からリンク
+    詳細表示 --> 編集画面 : 編集ボタン
+    編集画面 --> 更新処理
+    更新処理 --> 一覧表示
+    一覧表示 --> 追加画面 : 追加ボタン
+    追加画面 --> 登録処理
+    登録処理 --> 一覧表示
+    詳細表示 --> 削除画面 : 削除ボタン
+    削除画面 --> 一覧表示
+
+    state "GET /apple" as 一覧表示
+    state "GET /apple/:number" as 詳細表示
+    state "GET /apple/edit/:number" as 編集画面
+    state "POST /apple/update/:number" as 更新処理
+    state "GET /apple/create" as 追加画面
+    state "POST /apple" as 登録処理
+    state "GET /apple/delete/:number" as 削除画面
 ```
 ### データ構造
 | 項目名 | 型 | 内容 |
@@ -62,24 +80,34 @@ stateDiagram-v2
 |-----|-----|-----|
 | |method　リソース名|method　リソース名|
 |一覧|get　　　/apple| |
-|新規登録|get　　　/apple/create|post　/apple|
-|詳細表示|get　　　/apple/:number| |
+|新規登録|get　　　/apple/update/:number|get　　　/apple/create|post　/apple|
+|/gontya/:number|get　　　/apple/:number| |
 |削除|get　　　/apple/delete|get　/apple/delete/:number|
 |編集・更新|get　　　/apple/edit/:number|post　/apple/update/:number|
+
 
 ## IVEのプロフィール(IVE)
 ### ページ遷移図
 ```mermaid
 stateDiagram-v2
-    [*] --> IVE一覧表示
-    IVE一覧表示 --> 詳細表示: アイドルの名前からリンク
-    詳細表示 --> 編集画面: 編集ボタン
-    編集画面 --> 登録
-    登録 --> IVE一覧表示
-    IVE一覧表示 --> 追加画面: 追加ボタン
-    追加画面 --> 登録
-    詳細表示 --> 削除画面: 削除ボタン
-    削除画面 --> IVE一覧表示
+    [*] --> 一覧表示
+    一覧表示 --> 詳細表示 : アイドル名からリンク
+    詳細表示 --> 編集画面 : 編集ボタン
+    編集画面 --> 更新処理
+    更新処理 --> 一覧表示
+    一覧表示 --> 追加画面 : 追加ボタン
+    追加画面 --> 登録処理
+    登録処理 --> 一覧表示
+    詳細表示 --> 削除画面 : 削除ボタン
+    削除画面 --> 一覧表示
+
+    state "GET /ive" as 一覧表示
+    state "GET /ive/:number" as 詳細表示
+    state "GET /ive/edit/:number" as 編集画面
+    state "POST /ive/update/:number" as 更新処理
+    state "GET /ive/create" as 追加画面
+    state "POST /ive" as 登録処理
+    state "GET /ive/delete/:number" as 削除画面
 ```
 
 ### データ構造
@@ -98,7 +126,7 @@ stateDiagram-v2
 |-----|-----|-----|
 | |method　リソース名|method　リソース名|
 |一覧|get　　　/ive| |
-|新規登録|get　　　/ive/create|post　/ive|
-|詳細表示|get　　　/ive/:number| |
+|新規登録|get　　　/ive/update/:number|get　　　/ive/create|post　/ive|
+|/ive/:number|get　　　/ive/:number| |
 |削除|get　　　/ive/delete|get　/ive/delete/:number|
 |編集・更新|get　　　/ive/edit/:number|post　/ive/update/:number|
