@@ -84,7 +84,7 @@ stateDiagram-v2
 |-----|-----|-----|
 | |method　リソース名|method　リソース名|
 |一覧|get　　　/gontya| |
-|新規登録|get　　　/gontya/create|get　/gontya|
+|新規登録|get　　　/gontya/create|post　/gontya|
 |詳細表示|get　　　/gontya/:number| |
 |削除|get　　　/gontya/delete|get　/gontya/delete/:number|
 |編集・更新|get　　　/gontya/edit/:number|post　/gontya/update/:number|
@@ -94,7 +94,7 @@ stateDiagram-v2
 |-----|-----|-----|
 | |method　リソース名|method　リソース名|
 |一覧|get　　　/apple| |
-|新規登録|get　　　/apple/create|get　/apple|
+|新規登録|get　　　/apple/create|post　/apple|
 |詳細表示|get　　　/apple/:number| |
 |削除|get　　　/apple/delete|get　/apple/delete/:number|
 |編集・更新|get　　　/apple/edit/:number|post　/apple/update/:number|
@@ -104,7 +104,7 @@ stateDiagram-v2
 |-----|-----|-----|
 | |method　リソース名|method　リソース名|
 |一覧|get　　　/ive| |
-|新規登録|get　　　/ive/create|get　/ive|
+|新規登録|get　　　/ive/create|post　/ive|
 |詳細表示|get　　　/ive/:number| |
 |削除|get　　　/ive/delete|get　/ive/delete/:number|
 |編集・更新|get　　　/ive/edit/:number|post　/ive/update/:number|
