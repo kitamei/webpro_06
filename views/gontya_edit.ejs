@@ -1,0 +1,23 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/gontya/update/<%= data.id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><input type="text" name="id" value="<%= data.id %>"></td></tr>
+      <tr><td>ドリンク名</td><td><input type="text" name="name" value="<%= data.name %>"></td></tr>
+      <tr><td>価格</td><td><input type="number" name="price" value="<%= data.price %>"></td></tr>
+      <tr><td>カロリー（HOT）</td><td><input type="number" name="kcal_hot" value="<%= data.kcal_hot %>"></td></tr>
+      <tr><td>カロリー（ICED）</td><td><input type="number" name="kcal_iced" value="<%= data.kcal_iced %>"></td></tr>
+      <tr><td>カフェイン量</td><td><input type="number" name="caffeine" value="<%= data.caffeine %>"></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/gontya/">ドリンク一覧に戻る</a>
+</body>
+</html>
