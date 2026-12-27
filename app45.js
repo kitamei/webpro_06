@@ -34,6 +34,11 @@ app.get("/gontya/:number", (req, res) => {
 app.get("/gontya/delete/:number", (req, res) => {
   const number = req.params.number;
   gontya.splice(number - 1, 1);
+
+  for (let i = 0; i < gontya.length; i++) {
+    gontya[i].id = i + 1;
+  }
+  
   res.redirect('/gontya');
 });
 
@@ -98,6 +103,11 @@ app.get("/apple/:number", (req, res) => {
 app.get("/apple/delete/:number", (req, res) => {
   const number = req.params.number;
   apple.splice(number - 1, 1);
+
+  for (let i = 0; i < apple.length; i++) {
+    apple[i].id = i + 1;
+  }
+  
   res.redirect('/apple');
 });
 
@@ -162,6 +172,11 @@ app.get("/ive/:number", (req, res) => {
 app.get("/ive/delete/:number", (req, res) => {
   const number = req.params.number;
   ive.splice(number - 1, 1);
+
+  for (let i = 0; i < ive.length; i++) {
+    ive[i].id = i + 1;
+  }
+  
   res.redirect('/ive');
 });
 
