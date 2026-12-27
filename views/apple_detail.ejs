@@ -6,6 +6,11 @@
 </head>
 <body>
   <h2><%= data.name %>の詳細</h2>
+
+  <img src="/public/images/<%= data.image %>"
+    alt="<%= data.name %>"
+    width="200">
+
   <table>
     <tr><th>項目</th><th>データ</th></tr>
     <tr><td>ID</td><td><%= data.id %></td></tr>
